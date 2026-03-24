@@ -1,0 +1,5 @@
+# optuna 自动调参配置
+n_trials: 30
+eval_sample_size: 100
+p99_latency_limit: 3.0
+output_path: ./config/rag.yaml

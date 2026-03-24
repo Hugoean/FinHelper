@@ -1,0 +1,7 @@
+# 记忆模块配置
+short_term:
+  max_messages: 10
+mid_term:
+  max_history_per_user: 500
+long_term:
+  top_k: 3

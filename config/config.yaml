@@ -1,0 +1,12 @@
+# FinHelper 主配置入口
+# 各模块配置在对应的子文件里修改，这里只做汇总
+
+models:        !include models.yaml
+rag:           !include rag.yaml
+knowledge_base: !include knowledge_base.yaml
+chroma:        !include chroma.yaml
+memory:        !include memory.yaml
+critic:        !include critic.yaml
+search:        !include search.yaml
+server:        !include server.yaml
+tuning:        !include tuning.yaml

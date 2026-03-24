@@ -1,0 +1,8 @@
+# 知识库数据管理策略
+# 控制数据的生命周期：入库、去重、过期、增量更新
+
+version: auto                  # auto = 每次启动用当天日期
+doc_expiry_years: 3            # 超过3年的文档打 expired=true 标记
+similarity_threshold: 0.95    # 入库前查重阈值，超过则跳过
+min_chunk_length: 50           # 低于50字的chunk丢弃
+incremental_update: true       # true=增量更新，false=清空重建

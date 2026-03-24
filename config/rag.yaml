@@ -1,0 +1,40 @@
+# RAG 参数配置
+# optuna 调参后自动覆盖这里，不要手动改
+
+annual_report:
+  chunk_size: 800
+  overlap: 100
+  top_k: 10
+  rerank_top_n: 3
+  splitter: recursive
+
+fund_prospectus:
+  chunk_size: 500
+  overlap: 50
+  top_k: 4
+  rerank_top_n: 2
+  splitter: recursive
+
+regulation:
+  chunk_size: 600
+  overlap: 80
+  top_k: 5
+  rerank_top_n: 3
+  splitter: recursive
+
+web_content:
+  chunk_size: 400
+  overlap: 40
+  top_k: 4
+  rerank_top_n: 2
+  splitter: recursive
+
+default:
+  chunk_size: 500
+  overlap: 50
+  top_k: 4
+  rerank_top_n: 2
+  splitter: recursive
+
+rerank_model: BAAI/bge-reranker-base
+rerank_threshold: 0.3

@@ -1,0 +1,29 @@
+# 模型配置
+# 切换模型只改这里，其他代码零改动
+
+default:
+  provider: deepseek
+  model_name: deepseek-chat
+  base_url: https://api.deepseek.com
+  max_tokens: 2048
+  timeout: 30
+
+critic:
+  provider: deepseek
+  model_name: deepseek-reasoner
+  base_url: https://api.deepseek.com
+  max_tokens: 1024
+  timeout: 60
+
+# Week5 消融实验时切换：把 default.model_name 改成下面任一
+# claude-sonnet-4-5   base_url: https://api.anthropic.com/v1
+# qwen2.5-72b-instruct
+
+task_model_map:
+  supervisor: { model: default, temperature: 0.0 }
+  rag:        { model: default, temperature: 0.1 }
+  calculate:  { model: default, temperature: 0.0 }
+  chat:       { model: default, temperature: 0.7 }
+  search:     { model: default, temperature: 0.1 }
+  critic:     { model: critic,  temperature: 0.0 }
+  ingest:     { model: default, temperature: 0.0 }

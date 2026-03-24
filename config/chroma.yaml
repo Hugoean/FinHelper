@@ -1,0 +1,6 @@
+# 向量数据库配置
+persist_directory: ./data/chroma_db
+collection_docs: finhelper_docs
+collection_memory: finhelper_memory
+embedding_model: text-embedding-3-small
+embedding_dimension: 1536

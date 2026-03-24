@@ -1,0 +1,7 @@
+# Critic Agent 配置
+score_threshold: 0.7
+max_retries: 3
+score_weights:
+  accuracy: 0.5
+  completeness: 0.3
+  source_reliability: 0.2

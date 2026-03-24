@@ -1,0 +1,129 @@
+{
+  "summary": {
+    "total": 20,
+    "correct": 17,
+    "accuracy": "85%"
+  },
+  "details": [
+    {
+      "q": "根据年报，平安银行的零售战略是什么？",
+      "expected": "rag",
+      "pred": "rag",
+      "correct": true
+    },
+    {
+      "q": "招商银行2025年上半年不良贷款率是多少？",
+      "expected": "rag",
+      "pred": "rag",
+      "correct": true
+    },
+    {
+      "q": "平安银行的数字化转型进展如何？",
+      "expected": "rag",
+      "pred": "rag",
+      "correct": true
+    },
+    {
+      "q": "根据年报，平安银行的风险管理策略是什么？",
+      "expected": "rag",
+      "pred": "rag",
+      "correct": true
+    },
+    {
+      "q": "招商银行的核心一级资本充足率是多少？",
+      "expected": "rag",
+      "pred": "rag",
+      "correct": true
+    },
+    {
+      "q": "平安银行2025年营业收入同比变化如何？",
+      "expected": "rag",
+      "pred": "rag",
+      "correct": true
+    },
+    {
+      "q": "帮我计算贷款50万30年利率4.2%的月供",
+      "expected": "calculate",
+      "pred": "calculate",
+      "correct": true
+    },
+    {
+      "q": "100万本金年利率5%复利10年后是多少",
+      "expected": "calculate",
+      "pred": "calculate",
+      "correct": true
+    },
+    {
+      "q": "贷款200万20年等额本息月供多少",
+      "expected": "calculate",
+      "pred": "calculate",
+      "correct": true
+    },
+    {
+      "q": "年化收益率8%投资10万5年后总收益",
+      "expected": "calculate",
+      "pred": "calculate",
+      "correct": true
+    },
+    {
+      "q": "月供3000元20年利率4.5%能贷多少",
+      "expected": "calculate",
+      "pred": "calculate",
+      "correct": true
+    },
+    {
+      "q": "今天A股市场行情怎么样",
+      "expected": "search",
+      "pred": "search",
+      "correct": true
+    },
+    {
+      "q": "最新的LPR利率是多少",
+      "expected": "search",
+      "pred": "search",
+      "correct": true
+    },
+    {
+      "q": "今天人民币对美元汇率",
+      "expected": "search",
+      "pred": "search",
+      "correct": true
+    },
+    {
+      "q": "最近银行板块有什么重要新闻",
+      "expected": "search",
+      "pred": "search",
+      "correct": true
+    },
+    {
+      "q": "当前十年期国债收益率是多少",
+      "expected": "search",
+      "pred": "search",
+      "correct": true
+    },
+    {
+      "q": "你好，介绍一下你自己",
+      "expected": "chat",
+      "pred": "chat",
+      "correct": true
+    },
+    {
+      "q": "什么是P/E比率",
+      "expected": "chat",
+      "pred": "rag",
+      "correct": false
+    },
+    {
+      "q": "金融和经济有什么区别",
+      "expected": "chat",
+      "pred": "rag",
+      "correct": false
+    },
+    {
+      "q": "帮我解释一下什么是量化宽松",
+      "expected": "chat",
+      "pred": "rag",
+      "correct": false
+    }
+  ]
+}

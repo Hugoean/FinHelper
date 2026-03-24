@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>FinHelper 测试</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#f5f5f5;display:flex;height:100vh}
+.sidebar{width:220px;background:#fff;border-right:1px solid #e5e5e5;padding:16px;display:flex;flex-direction:column;gap:8px}
+.sidebar h3{font-size:13px;color:#666;margin-bottom:4px}
+.preset{padding:8px 10px;border-radius:7px;font-size:12px;cursor:pointer;border:1px solid #e5e5e5;background:#fafafa;text-align:left;transition:.15s}
+.preset:hover{background:#EEEDFE;border-color:#7F77DD}
+.main{flex:1;display:flex;flex-direction:column;padding:16px;gap:12px;max-width:800px}
+.log{flex:1;background:#fff;border-radius:10px;border:1px solid #e5e5e5;padding:16px;overflow-y:auto;font-size:13px;line-height:1.7}
+.log .msg{margin-bottom:12px;padding:10px 14px;border-radius:8px}
+.log .user{background:#EEEDFE;color:#3C3489;margin-left:60px}
+.log .assistant{background:#f5f5f5;color:#1a1a1a;margin-right:60px}
+.log .system{background:#E1F5EE;color:#085041;font-size:11px;padding:6px 10px}
+.log .error{background:#FCEBEB;color:#A32D2D;font-size:12px}
+.meta{font-size:11px;color:#999;margin-top:4px}
+.input-row{display:flex;gap:8px}
+.input-row input{flex:1;padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:14px}
+.input-row input:focus{outline:none;border-color:#7F77DD}
+.btn{padding:10px 20px;border-radius:8px;border:none;cursor:pointer;font-size:13px;font-weight:500;transition:.15s}
+.btn-send{background:#534AB7;color:#fff}
+.btn-send:hover{background:#3C3489}
+.btn-send:disabled{background:#aaa;cursor:not-allowed}
+.btn-clear{background:#f0f0f0;color:#333}
+.status{font-size:12px;color:#666;padding:4px 0}
+.typing{display:inline-block;width:6px;height:14px;background:#534AB7;animation:blink .7s infinite;vertical-align:middle}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+</style>
+</head>
+<body>
+<div class="sidebar">
+  <h3>快速测试</h3>
+  <button class="preset" onclick="setQ('根据年报，平安银行的零售战略是什么？')">零售战略</button>
+  <button class="preset" onclick="setQ('平安银行的不良贷款率是多少？')">不良贷款率</button>
+  <button class="preset" onclick="setQ('帮我计算贷款30万20年年利率4.5%的月供')">计算月供</button>
+  <button class="preset" onclick="setQ('平安银行的数字化转型进展如何？')">数字化转型</button>
+  <button class="preset" onclick="setQ('你好，介绍一下你自己')">闲聊测试</button>
+  <button class="preset" onclick="setQ('今天A股行情怎么样？')">实时搜索</button>
+  <hr style="border:none;border-top:1px solid #eee;margin:4px 0">
+  <h3>Session ID</h3>
+  <input type="text" id="session" value="test-001" style="padding:6px 8px;border:1px solid #ddd;border-radius:6px;font-size:12px;width:100%">
+  <h3 style="margin-top:4px">服务地址</h3>
+  <input type="text" id="api" value="http://localhost:8000" style="padding:6px 8px;border:1px solid #ddd;border-radius:6px;font-size:12px;width:100%">
+  <button class="btn" style="background:#E1F5EE;color:#085041;font-size:12px" onclick="checkHealth()">检查服务状态</button>
+</div>
+
+<div class="main">
+  <div class="log" id="log">
+    <div class="msg system">FinHelper 测试界面 · 点击左侧预设问题或输入自定义问题</div>
+  </div>
+  <div class="status" id="status">就绪</div>
+  <div class="input-row">
+    <input type="text" id="query" placeholder="输入问题..." onkeydown="if(event.key==='Enter')send()">
+    <button class="btn btn-send" id="btn" onclick="send()">发送</button>
+    <button class="btn btn-clear" onclick="clearLog()">清空</button>
+  </div>
+</div>
+
+<script>
+function setQ(q) {
+  document.getElementById('query').value = q;
+  document.getElementById('query').focus();
+}
+
+function setStatus(msg, color) {
+  const el = document.getElementById('status');
+  el.textContent = msg;
+  el.style.color = color || '#666';
+}
+
+function addMsg(cls, content, meta) {
+  const log = document.getElementById('log');
+  const div = document.createElement('div');
+  div.className = 'msg ' + cls;
+  div.innerHTML = content + (meta ? `<div class="meta">${meta}</div>` : '');
+  div.id = cls === 'assistant' ? 'current-resp' : '';
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+  return div;
+}
+
+function clearLog() {
+  document.getElementById('log').innerHTML = '<div class="msg system">已清空</div>';
+}
+
+async function checkHealth() {
+  const api = document.getElementById('api').value;
+  try {
+    const r = await fetch(api + '/health');
+    const d = await r.json();
+    addMsg('system', `服务状态: ${JSON.stringify(d)}`);
+  } catch(e) {
+    addMsg('error', '服务连接失败: ' + e.message);
+  }
+}
+
+async function send() {
+  const query = document.getElementById('query').value.trim();
+  if (!query) return;
+  const api = document.getElementById('api').value;
+  const session = document.getElementById('session').value;
+  const btn = document.getElementById('btn');
+
+  document.getElementById('query').value = '';
+  btn.disabled = true;
+  addMsg('user', query);
+
+  const respDiv = addMsg('assistant', '<span class="typing"></span>');
+  setStatus('连接中...', '#534AB7');
+
+  let fullText = '';
+    let ttft = 0;
+    let firstToken = true;
+  let startTime = Date.now();
+
+  try {
+    const resp = await fetch(api + '/chat', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({query, session_id: session, chat_history: []})
+    });
+
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+
+    const reader = resp.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+    setStatus('接收中...', '#1D9E75');
+
+    while (true) {
+      const {done, value} = await reader.read();
+      if (done) break;
+
+      buffer += decoder.decode(value, {stream: true});
+      const lines = buffer.split('\n');
+      buffer = lines.pop();
+
+      for (const line of lines) {
+        if (!line.startsWith('data: ')) continue;
+        try {
+          const data = JSON.parse(line.slice(6));
+          if (data.token) {
+            fullText += data.token;
+            respDiv.innerHTML = fullText.replace(/\n/g, '<br>');
+            document.getElementById('log').scrollTop = 99999;
+          }
+          if (data.done) {
+            const ms = Date.now() - startTime;
+            const meta = `意图: ${data.intent || '-'} · ${data.attempts <= 1 ? "未触发重试" : "重试"+(data.attempts-1)+"次通过"} · TTFT: ${ttft}ms · 总耗时: ${ms}ms`;
+            respDiv.innerHTML = fullText.replace(/\n/g, '<br>') + `<div class="meta">${meta}</div>`;
+            setStatus(`完成 · ${ms}ms`, '#1D9E75');
+          }
+          if (data.error) {
+            respDiv.innerHTML = `<span style="color:#A32D2D">错误: ${data.error}</span>`;
+            setStatus('请求失败', '#A32D2D');
+          }
+        } catch(e) {}
+      }
+    }
+  } catch(e) {
+    respDiv.innerHTML = `<span style="color:#A32D2D">连接失败: ${e.message}</span>`;
+    setStatus('失败: ' + e.message, '#A32D2D');
+  } finally {
+    btn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>
